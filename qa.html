@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer 帮选 - 进一步追问</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mini-topbar">
+      <a href="./result.html" class="topbar-back">返回</a>
+      <div class="topbar-center">
+        <p class="topbar-title">进一步追问</p>
+        <p class="topbar-subtitle">第 4 步，共 4 步</p>
+      </div>
+      <span class="topbar-tag">步骤 4/4</span>
+    </header>
+
+    <main class="page-content mini-page">
+      <section class="step-indicator">
+        <span class="step-indicator__item is-active">偏好</span>
+        <span class="step-indicator__item is-active">Offer</span>
+        <span class="step-indicator__item is-active">结果</span>
+        <span class="step-indicator__item is-active">追问</span>
+      </section>
+
+      <section class="hero-card">
+        <p class="eyebrow">补充追问</p>
+        <h1 class="page-title">别急着拍板，先把关键问题问透</h1>
+        <p id="qaContextText" class="page-desc"></p>
+      </section>
+
+      <section class="page-card">
+        <div class="section-heading section-heading--stack">
+          <div>
+            <p class="section-eyebrow">预设问题</p>
+            <h2>选择一个你现在最想追问的方向</h2>
+          </div>
+        </div>
+        <div id="qaChipList" class="chip-list"></div>
+      </section>
+
+      <section class="page-card">
+        <div class="section-heading section-heading--stack">
+          <div>
+            <p class="section-eyebrow">回答建议</p>
+            <h2 id="qaAnswerTitle">先选择一个问题</h2>
+          </div>
+        </div>
+        <div id="qaAnswerPanel" class="answer-panel">
+          <p>这里会结合当前分析结果，给你更结构化的判断建议。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-action-bar">
+      <a href="./result.html" class="btn btn-ghost">返回结果页</a>
+      <button type="button" id="copyQaAnswerBtn" class="btn btn-primary">复制当前回答</button>
+    </footer>
+  </div>
+
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/state.js"></script>
+  <script src="../scripts/copywriting.js"></script>
+  <script src="../scripts/qa-rules.js"></script>
+  <script src="../scripts/shared-ui.js"></script>
+  <script src="../scripts/pages/qa.js"></script>
+</body>
+</html>

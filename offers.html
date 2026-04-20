@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer 帮选 - Offer 填写</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mini-topbar">
+      <a href="./preferences.html" class="topbar-back">返回</a>
+      <div class="topbar-center">
+        <p class="topbar-title">Offer 填写</p>
+        <p class="topbar-subtitle">第 2 步，共 4 步</p>
+      </div>
+      <span class="topbar-tag">步骤 2/4</span>
+    </header>
+
+    <main class="page-content mini-page">
+      <section class="step-indicator">
+        <span class="step-indicator__item is-active">偏好</span>
+        <span class="step-indicator__item is-active">Offer</span>
+        <span class="step-indicator__item">结果</span>
+        <span class="step-indicator__item">追问</span>
+      </section>
+
+      <section class="page-card">
+        <div class="section-heading">
+          <div>
+            <p class="section-eyebrow">机会录入</p>
+            <h1 class="page-title">把机会放到同一个比较框架里</h1>
+            <p class="page-desc">至少填 2 个 Offer。先填核心字段，不确定的内容后面会转成建议你继续追问的问题。</p>
+          </div>
+          <div class="section-actions-inline">
+            <button type="button" id="addOfferBtn" class="btn btn-outline">新增 Offer</button>
+            <button type="button" id="loadOfferDemoBtn" class="btn btn-secondary">示例数据</button>
+            <button type="button" id="clearAllBtn" class="btn btn-ghost">清空数据</button>
+          </div>
+        </div>
+
+        <div id="offerCards" class="offer-grid"></div>
+      </section>
+    </main>
+
+    <footer class="bottom-action-bar">
+      <p id="validationMessage" class="validation-message"></p>
+      <button type="button" id="goToResultBtn" class="btn btn-primary">生成分析结果</button>
+    </footer>
+
+    <script src="../scripts/storage.js"></script>
+    <script src="../scripts/state.js"></script>
+    <script src="../scripts/shared-ui.js"></script>
+    <script src="../scripts/pages/offers.js"></script>
+  </div>
+</body>
+</html>

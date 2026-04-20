@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer 帮选 - 欢迎</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell app-shell--landing">
+    <header class="mini-topbar mini-topbar--landing">
+      <span class="brand-pill">Offer 帮选</span>
+      <span class="topbar-tag">工作台</span>
+    </header>
+
+    <main class="page-content landing-page">
+      <section class="hero-card hero-card--landing">
+        <div class="hero-card__glow"></div>
+        <div class="report-layout">
+          <div class="report-layout__main">
+            <p class="eyebrow">决策工作流</p>
+            <h1>拿到多个 Offer，还是不知道该选哪一个？</h1>
+            <p class="hero-card__desc">
+              把薪资、成长、稳定、强度和城市偏好拆开来看，用更像小程序的多页面流程，帮你一步步做出更清晰的职业选择。
+            </p>
+
+            <div class="landing-actions">
+              <a href="./pages/preferences.html" class="btn btn-primary btn-large">开始做选择</a>
+              <button type="button" id="loadDemoEntryBtn" class="btn btn-secondary btn-large">直接体验示例</button>
+            </div>
+          </div>
+
+          <aside class="report-sidebar">
+            <div class="report-sidebar__head">
+              <span class="report-sidebar__label">决策流程</span>
+              <strong>已整理为 4 步决策报告</strong>
+            </div>
+            <ol class="section-list">
+              <li><span>01</span><p>建立偏好画像，明确你最在意的决策维度</p></li>
+              <li><span>02</span><p>把多个 Offer 放进同一套比较框架</p></li>
+              <li><span>03</span><p>生成推荐结果、理由、风险与差异对比</p></li>
+              <li><span>04</span><p>沉淀成进一步跟 HR 或团队确认的问题</p></li>
+            </ol>
+            <div class="report-meta">
+              <div>
+                <span>模式</span>
+                <strong>个人决策台</strong>
+              </div>
+              <div>
+                <span>输出</span>
+                <strong>排序 + 风险 + 追问</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-card__index">01</span>
+          <h2>先想清楚自己</h2>
+          <p>先完成偏好画像，避免一上来就被薪资或大厂 title 带偏节奏。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__index">02</span>
+          <h2>再把 Offer 放进框架</h2>
+          <p>逐页录入核心信息，降低一次性填写太多字段带来的压迫感。</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__index">03</span>
+          <h2>最后看结论和追问</h2>
+          <p>不仅给排序，还会告诉你为什么、风险在哪、接下来该问 HR 什么。</p>
+        </article>
+      </section>
+
+      <section class="insight-card">
+        <p class="section-eyebrow">这个流程帮你解决</p>
+        <ul class="bullet-list">
+          <li>维度太多，脑子太乱，不知道从哪开始比较</li>
+          <li>容易被薪资、平台、城市等单一因素绑架</li>
+          <li>关键问题没问清楚，信息不完整又硬做决定</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="./scripts/storage.js"></script>
+  <script src="./scripts/state.js"></script>
+  <script src="./scripts/shared-ui.js"></script>
+  <script src="./scripts/pages/landing.js"></script>
+</body>
+</html>

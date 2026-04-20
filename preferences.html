@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer 帮选 - 偏好画像</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mini-topbar">
+      <a href="../index.html" class="topbar-back">返回</a>
+      <div class="topbar-center">
+        <p class="topbar-title">偏好画像</p>
+        <p class="topbar-subtitle">第 1 步，共 4 步</p>
+      </div>
+      <span class="topbar-tag">步骤 1/4</span>
+    </header>
+
+    <main class="page-content mini-page">
+      <section class="step-indicator">
+        <span class="step-indicator__item is-active">偏好</span>
+        <span class="step-indicator__item">Offer</span>
+        <span class="step-indicator__item">结果</span>
+        <span class="step-indicator__item">追问</span>
+      </section>
+
+      <section class="page-card">
+        <div class="section-heading section-heading--stack">
+          <div>
+            <p class="section-eyebrow">偏好画像</p>
+            <h1 class="page-title">先明确你现在真正看重什么</h1>
+            <p class="page-desc">先把你自己想清楚，后面的推荐结果才会更像为你量身做的，而不是泛化模板。</p>
+          </div>
+        </div>
+
+        <form id="preferenceForm" class="stack-form">
+          <div class="question-card">
+            <label for="stage">你当前处于什么阶段？</label>
+            <select id="stage" name="stage">
+              <option value="campus">应届 / 第一份工作</option>
+              <option value="junior">工作 1-3 年</option>
+              <option value="mid">工作 3-5 年</option>
+              <option value="switch">转行 / 转赛道</option>
+            </select>
+          </div>
+
+          <div class="question-card">
+            <label for="topPriority">你现在最优先想要什么？</label>
+            <select id="topPriority" name="topPriority">
+              <option value="growth">成长空间</option>
+              <option value="salary">薪资回报</option>
+              <option value="stability">稳定性</option>
+              <option value="balance">生活平衡</option>
+              <option value="city">城市匹配</option>
+            </select>
+          </div>
+
+          <div class="question-card">
+            <label for="overtimeTolerance">你能接受的工作强度是？</label>
+            <select id="overtimeTolerance" name="overtimeTolerance">
+              <option value="low">偏低，尽量别太卷</option>
+              <option value="medium">中等，可以忙但不要长期高压</option>
+              <option value="high">偏高，短期内可以拼</option>
+            </select>
+          </div>
+
+          <div class="question-card">
+            <label for="relocation">你接受去陌生城市发展吗？</label>
+            <select id="relocation" name="relocation">
+              <option value="no">不太接受</option>
+              <option value="general">可以讨论</option>
+              <option value="yes">愿意</option>
+            </select>
+          </div>
+
+          <div class="question-card">
+            <label for="preferredCity">你心里的理想城市是？</label>
+            <input type="text" id="preferredCity" name="preferredCity" placeholder="例如：上海、杭州、深圳">
+          </div>
+
+          <div class="question-card">
+            <label for="mbti">你的 MBTI 类型是？（选填）</label>
+            <select id="mbti" name="mbti">
+              <option value="unknown">未选择 / 暂不清楚</option>
+              <option value="INTJ">INTJ</option>
+              <option value="INTP">INTP</option>
+              <option value="ENTJ">ENTJ</option>
+              <option value="ENTP">ENTP</option>
+              <option value="INFJ">INFJ</option>
+              <option value="INFP">INFP</option>
+              <option value="ENFJ">ENFJ</option>
+              <option value="ENFP">ENFP</option>
+              <option value="ISTJ">ISTJ</option>
+              <option value="ISFJ">ISFJ</option>
+              <option value="ESTJ">ESTJ</option>
+              <option value="ESFJ">ESFJ</option>
+              <option value="ISTP">ISTP</option>
+              <option value="ISFP">ISFP</option>
+              <option value="ESTP">ESTP</option>
+              <option value="ESFP">ESFP</option>
+            </select>
+          </div>
+
+          <div class="question-card">
+            <label for="biggestFear">你最怕选错哪一点？</label>
+            <select id="biggestFear" name="biggestFear">
+              <option value="no-future">岗位没前景</option>
+              <option value="low-salary">工资不够满意</option>
+              <option value="high-pressure">工作强度太高</option>
+              <option value="unstable">公司或业务不稳定</option>
+              <option value="wrong-city">城市不适合长期发展</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-card">
+        <div class="preview-card__glow"></div>
+        <p class="section-eyebrow">实时预览</p>
+        <h2 id="preferenceHeadline" class="preview-title">你目前更像一个成长空间优先型求职者</h2>
+        <p id="preferenceSummary" class="preview-desc"></p>
+        <div id="preferenceTagList" class="tag-list"></div>
+
+        <div class="compact-panel">
+          <div class="panel-title-row">
+            <strong>当前权重预览</strong>
+            <span id="preferenceStatusText">偏好画像已生成</span>
+          </div>
+          <div id="previewWeightList" class="weight-list weight-list--compact"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-action-bar">
+      <button type="button" id="loadPreferenceDemoBtn" class="btn btn-ghost">填入示例</button>
+      <button type="button" id="goToOffersBtn" class="btn btn-primary">下一步：填写 Offer</button>
+    </footer>
+  </div>
+
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/state.js"></script>
+  <script src="../scripts/copywriting.js"></script>
+  <script src="../scripts/scoring.js"></script>
+  <script src="../scripts/shared-ui.js"></script>
+  <script src="../scripts/pages/preferences.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer 帮选 - 分析结果</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="mini-topbar">
+      <a href="./offers.html" class="topbar-back">返回</a>
+      <div class="topbar-center">
+        <p class="topbar-title">分析结果</p>
+        <p class="topbar-subtitle">第 3 步，共 4 步</p>
+      </div>
+      <span class="topbar-tag">步骤 3/4</span>
+    </header>
+
+    <main class="page-content mini-page">
+      <section class="step-indicator">
+        <span class="step-indicator__item is-active">偏好</span>
+        <span class="step-indicator__item is-active">Offer</span>
+        <span class="step-indicator__item is-active">结果</span>
+        <span class="step-indicator__item">追问</span>
+      </section>
+
+      <section class="urgency-banner" id="urgencyBanner" data-tone="neutral" hidden>
+        <div class="urgency-banner__head">
+          <span class="urgency-banner__tag" id="urgencyTag">紧迫度</span>
+          <span class="urgency-banner__gap" id="urgencyGap"></span>
+        </div>
+        <h2 class="urgency-banner__headline" id="urgencyHeadline"></h2>
+        <p class="urgency-banner__punch" id="urgencyPunch"></p>
+        <p class="urgency-banner__copy" id="urgencyCopy"></p>
+      </section>
+
+      <section class="hero-card hero-card--result">
+        <div class="result-report-layout">
+          <div class="result-report-layout__main">
+            <p class="eyebrow">分析结论</p>
+            <div class="result-hero">
+              <div class="result-hero__main">
+                <span class="badge">当前更推荐</span>
+                <h1 id="topChoiceTitle" class="page-title">请先完成分析</h1>
+                <p id="topChoiceSummary" class="page-desc"></p>
+              </div>
+            </div>
+            <p id="analysisTimestamp" class="timestamp"></p>
+          </div>
+
+          <aside class="result-report-sidebar">
+            <div class="score-pill">
+              <span>匹配度</span>
+              <strong id="topChoiceScore">0</strong>
+            </div>
+            <div class="status-stack">
+              <div class="status-card">
+                <span>报告阶段</span>
+                <strong>结果生成</strong>
+              </div>
+              <div class="status-card">
+                <span>建议动作</span>
+                <strong>继续核验关键信息</strong>
+              </div>
+              <div class="status-card">
+                <span>输出结构</span>
+                <strong>理由 / 风险 / 追问</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page-card report-notes-card">
+        <div class="report-notes-grid">
+          <article class="note-panel">
+            <p class="section-eyebrow">阅读顺序</p>
+            <h2>先看结论，再看为什么</h2>
+            <p>先判断当前推荐是否符合直觉，再回头看每一项推荐理由、风险提醒以及维度对比。</p>
+          </article>
+          <article class="note-panel">
+            <p class="section-eyebrow">使用建议</p>
+            <h2>把不确定项转成追问清单</h2>
+            <p>如果排序接近，不要急着下决定，优先去验证信息缺口，再用结果页重新复盘。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-card">
+        <div class="result-grid">
+          <section class="subpanel">
+            <h2>你的决策偏好</h2>
+            <div id="weightList" class="weight-list"></div>
+          </section>
+          <section class="subpanel">
+            <h2>Offer 排序</h2>
+            <div id="rankingList" class="ranking-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-card">
+        <section class="subpanel">
+          <h2>维度对比</h2>
+          <div id="dimensionTableWrapper" class="table-wrapper"></div>
+        </section>
+      </section>
+
+      <section class="page-card">
+        <div class="result-grid">
+          <section class="subpanel">
+            <div class="section-heading">
+              <div>
+                <h2>换个人来劝你</h2>
+                <p class="page-desc">AI、爸妈、对象、学长、杠精——同一份数据，五种毒舌（已配置 AI 时各视角由大模型按需生成）。</p>
+              </div>
+              <div class="section-actions-inline">
+                <button type="button" id="configureAiBtn" class="btn btn-ghost">配置 AI</button>
+                <button type="button" id="refreshAiReasonBtn" class="btn btn-secondary">刷新 AI</button>
+              </div>
+            </div>
+            <div class="perspective-tabs" id="perspectiveTabs" role="tablist"></div>
+            <p id="aiReasonStatus" class="ai-reason-status"></p>
+            <article class="perspective-panel" id="perspectivePanel">
+              <div class="perspective-panel__head">
+                <p class="section-eyebrow" id="perspectiveEyebrow">AI 分析</p>
+                <span id="perspectiveMood" class="perspective-mood" hidden></span>
+              </div>
+              <p id="perspectiveFallback" class="perspective-fallback" hidden></p>
+              <p id="reasonSummaryText" class="ai-summary-text"></p>
+              <div id="perspectivePoints" class="ai-reason-list"></div>
+            </article>
+          </section>
+          <section class="subpanel">
+            <h2>风险提醒</h2>
+            <ul id="riskList" class="insight-list"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="page-card">
+        <section class="subpanel">
+          <div class="section-heading">
+            <div>
+              <p class="section-eyebrow">继续确认</p>
+              <h2>你还应该继续确认的问题</h2>
+            </div>
+            <button type="button" id="openQaBtn" class="btn btn-secondary">继续追问</button>
+          </div>
+          <ul id="questionList" class="insight-list"></ul>
+        </section>
+      </section>
+
+      <section class="page-card share-card-section">
+        <div class="section-heading section-heading--stack">
+          <div>
+            <p class="section-eyebrow">发给懂你的人看</p>
+            <h2>把这份结论做成一张 3:4 分享卡</h2>
+            <p class="page-desc">适合小红书、朋友圈、即刻——一眼就能看懂你的选择和原因。</p>
+          </div>
+          <div class="section-actions-inline">
+            <button type="button" id="openShareCardBtn" class="btn btn-primary">生成分享卡</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-action-bar">
+      <a href="./preferences.html" class="btn btn-ghost">修改偏好</a>
+      <a href="./offers.html" class="btn btn-outline">修改 Offer</a>
+      <button type="button" id="openQaFooterBtn" class="btn btn-secondary">继续追问</button>
+      <button type="button" id="restartFlowBtn" class="btn btn-primary">重新开始</button>
+    </footer>
+  </div>
+
+  <div class="share-modal" id="shareModal" hidden aria-hidden="true">
+    <div class="share-modal__backdrop" data-modal-close></div>
+    <div class="share-modal__dialog" role="dialog" aria-modal="true" aria-label="分享卡预览">
+      <div class="share-modal__head">
+        <div>
+          <p class="section-eyebrow">分享卡预览</p>
+          <h3>长按保存 或 点下载</h3>
+        </div>
+        <button type="button" class="share-modal__close" data-modal-close aria-label="关闭">×</button>
+      </div>
+      <div class="share-modal__canvas-wrap">
+        <canvas id="shareCanvas" width="750" height="1000"></canvas>
+      </div>
+      <div class="share-modal__actions">
+        <button type="button" id="downloadShareCardBtn" class="btn btn-primary">下载 PNG</button>
+        <button type="button" id="regenerateShareCardBtn" class="btn btn-outline">换一张</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../scripts/storage.js"></script>
+  <script src="../scripts/state.js"></script>
+  <script src="../scripts/copywriting.js"></script>
+  <script src="../scripts/scoring.js"></script>
+  <script src="../scripts/shared-ui.js"></script>
+  <script src="../scripts/ai-reasoning.js"></script>
+  <script src="../scripts/ai-perspectives.js"></script>
+  <script src="../scripts/urgency.js"></script>
+  <script src="../scripts/perspectives.js"></script>
+  <script src="../scripts/share-card.js"></script>
+  <script src="../scripts/pages/result.js"></script>
+</body>
+</html>
